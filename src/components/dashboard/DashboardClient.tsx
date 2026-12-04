@@ -1,0 +1,493 @@
+"use client";
+
+import { useState, type FormEvent } from "react";
+import { useLocale, useTranslations } from "next-intl";
+import {
+  Copy,
+  FileText,
+  Loader2,
+  Pencil,
+  Plus,
+  Trash2,
+  X,
+} from "lucide-react";
+import { Link, useRouter } from "@/i18n/navigation";
+import type { ResumeRow } from "@/types/database";
+import type { ResumeTemplateId } from "@/types/resume";
+
+interface DashboardClientProps {
+  initialResumes: ResumeRow[];
+}
+
+export function DashboardClient({ initialResumes }: DashboardClientProps) {
+  const t = useTranslations("dashboard");
+  const tCommon = useTranslations("common");
+  const locale = useLocale();
+  const router = useRouter();
+
+  const [resumes, setResumes] = useState<ResumeRow[]>(initialResumes);
+  const [error, setError] = useState<string | null>(null);
+  const [busyId, setBusyId] = useState<string | null>(null);
+
+  // Create modal state
+  const [showCreateModal, setShowCreateModal] = useState(false);
+  const [newTitle, setNewTitle] = useState("");
+  const [newTemplate, setNewTemplate] = useState<ResumeTemplateId>(
+    locale === "en" ? "english-ltr" : "arabic-rtl"
+  );
+  const [creating, setCreating] = useState(false);
+
+  // Rename modal state
+  const [renameTarget, setRenameTarget] = useState<ResumeRow | null>(null);
+  const [renameValue, setRenameValue] = useState("");
+  const [renaming, setRenaming] = useState(false);
+
+  // Delete confirmation state
+  const [deleteTarget, setDeleteTarget] = useState<ResumeRow | null>(null);
+  const [deleting, setDeleting] = useState(false);
+
+  function formatDate(iso: string) {
+    try {
+      return new Intl.DateTimeFormat(locale === "ar" ? "ar-JO" : "en-US", {
+        dateStyle: "medium",
+        timeStyle: "short",
+      }).format(new Date(iso));
+    } catch {
+      return iso;
+    }
+  }
+
+  async function handleCreate(e: FormEvent) {
+    e.preventDefault();
+    setError(null);
+    setCreating(true);
+
+    try {
+      const response = await fetch("/api/resumes", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          title: newTitle.trim() || t("defaultResumeTitle"),
+          template: newTemplate,
+        }),
+      });
+
+      const payload = (await response.json()) as {
+        resume?: ResumeRow;
+        error?: string;
+      };
+
+      if (!response.ok || !payload.resume) {
+        setError(payload.error ?? tCommon("errorGeneric"));
+        setCreating(false);
+        return;
+      }
+
+      setResumes((prev) => [payload.resume!, ...prev]);
+      setShowCreateModal(false);
+      setNewTitle("");
+      setCreating(false);
+      router.push(`/editor/${payload.resume.id}`);
+    } catch {
+      setError(tCommon("errorGeneric"));
+      setCreating(false);
+    }
+  }
+
+  async function handleDuplicate(resume: ResumeRow) {
+    setError(null);
+    setBusyId(resume.id);
+
+    try {
+      const response = await fetch(`/api/resumes/${resume.id}/duplicate`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ titlePrefix: t("copyPrefix") }),
+      });
+
+      const payload = (await response.json()) as {
+        resume?: ResumeRow;
+        error?: string;
+      };
+
+      if (!response.ok || !payload.resume) {
+        setError(payload.error ?? tCommon("errorGeneric"));
+        return;
+      }
+
+      setResumes((prev) => [payload.resume!, ...prev]);
+    } catch {
+      setError(tCommon("errorGeneric"));
+    } finally {
+      setBusyId(null);
+    }
+  }
+
+  function openRenameModal(resume: ResumeRow) {
+    setRenameTarget(resume);
+    setRenameValue(resume.title);
+  }
+
+  async function handleRename(e: FormEvent) {
+    e.preventDefault();
+    if (!renameTarget) return;
+    const trimmed = renameValue.trim();
+    if (!trimmed) return;
+
+    setError(null);
+    setRenaming(true);
+
+    try {
+      const response = await fetch(`/api/resumes/${renameTarget.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ title: trimmed }),
+      });
+
+      const payload = (await response.json()) as {
+        resume?: ResumeRow;
+        error?: string;
+      };
+
+      if (!response.ok || !payload.resume) {
+        setError(payload.error ?? tCommon("errorGeneric"));
+        setRenaming(false);
+        return;
+      }
+
+      setResumes((prev) =>
+        prev.map((item) =>
+          item.id === payload.resume!.id ? payload.resume! : item
+        )
+      );
+      setRenameTarget(null);
+    } catch {
+      setError(tCommon("errorGeneric"));
+    } finally {
+      setRenaming(false);
+    }
+  }
+
+  async function handleDelete() {
+    if (!deleteTarget) return;
+    setError(null);
+    setDeleting(true);
+
+    try {
+      const response = await fetch(`/api/resumes/${deleteTarget.id}`, {
+        method: "DELETE",
+      });
+
+      if (!response.ok) {
+        const payload = (await response.json().catch(() => ({}))) as {
+          error?: string;
+        };
+        setError(payload.error ?? tCommon("errorGeneric"));
+        setDeleting(false);
+        return;
+      }
+
+      setResumes((prev) => prev.filter((item) => item.id !== deleteTarget.id));
+      setDeleteTarget(null);
+    } catch {
+      setError(tCommon("errorGeneric"));
+    } finally {
+      setDeleting(false);
+    }
+  }
+
+  return (
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      {/* Header row */}
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl">
+            {t("title")}
+          </h1>
+          <p className="mt-1 text-sm text-slate-600">{t("subtitle")}</p>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => setShowCreateModal(true)}
+          className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1e3a5f] px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-[#162d4a] cursor-pointer"
+        >
+          <Plus className="h-4 w-4" />
+          <span>{t("newResume")}</span>
+        </button>
+      </div>
+
+      {error && (
+        <div className="mt-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+          {error}
+        </div>
+      )}
+
+      {/* Resumes Grid or Empty State */}
+      {resumes.length === 0 ? (
+        <div className="mt-10 rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-slate-100 text-[#1e3a5f]">
+            <FileText className="h-6 w-6" />
+          </div>
+          <h2 className="mt-4 text-lg font-bold text-slate-900">
+            {t("emptyTitle")}
+          </h2>
+          <p className="mx-auto mt-1.5 max-w-md text-sm text-slate-600">
+            {t("emptyDescription")}
+          </p>
+          <button
+            type="button"
+            onClick={() => setShowCreateModal(true)}
+            className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#1e3a5f] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#162d4a] cursor-pointer"
+          >
+            <Plus className="h-4 w-4" />
+            <span>{t("createFirst")}</span>
+          </button>
+        </div>
+      ) : (
+        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {resumes.map((resume) => {
+            const isBusy = busyId === resume.id;
+            return (
+              <div
+                key={resume.id}
+                className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition hover:border-slate-300 hover:shadow-sm"
+              >
+                <div>
+                  <div className="flex items-start justify-between gap-2">
+                    <span className="inline-flex rounded-md bg-slate-100 px-2.5 py-1 text-xs font-semibold text-[#1e3a5f]">
+                      {t(`templates.${resume.template}`)}
+                    </span>
+                  </div>
+
+                  <h3 className="mt-3 text-lg font-bold text-slate-900 line-clamp-2">
+                    {resume.title}
+                  </h3>
+
+                  <p className="mt-2 text-xs text-slate-500">
+                    {t("lastUpdated")} {formatDate(resume.updated_at)}
+                  </p>
+                </div>
+
+                <div className="mt-5 flex items-center justify-between gap-2 border-t border-slate-100 pt-4">
+                  <Link
+                    href={`/editor/${resume.id}`}
+                    className="inline-flex items-center justify-center rounded-lg bg-[#1e3a5f] px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-[#162d4a]"
+                  >
+                    {t("openEditor")}
+                  </Link>
+
+                  <div className="flex items-center gap-1">
+                    <button
+                      type="button"
+                      onClick={() => openRenameModal(resume)}
+                      title={tCommon("rename")}
+                      aria-label={tCommon("rename")}
+                      className="rounded-lg p-2 text-slate-500 transition hover:bg-slate-100 hover:text-slate-700 cursor-pointer"
+                    >
+                      <Pencil className="h-4 w-4" />
+                    </button>
+
+                    <button
+                      type="button"
+                      disabled={isBusy}
+                      onClick={() => handleDuplicate(resume)}
+                      title={tCommon("duplicate")}
+                      aria-label={tCommon("duplicate")}
+                      className="rounded-lg p-2 text-slate-500 transition hover:bg-slate-100 hover:text-slate-700 disabled:opacity-50 cursor-pointer"
+                    >
+                      {isBusy ? (
+                        <Loader2 className="h-4 w-4 animate-spin" />
+                      ) : (
+                        <Copy className="h-4 w-4" />
+                      )}
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setDeleteTarget(resume)}
+                      title={tCommon("delete")}
+                      aria-label={tCommon("delete")}
+                      className="rounded-lg p-2 text-slate-500 transition hover:bg-red-50 hover:text-red-600 cursor-pointer"
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
+
+      {/* Create Modal */}
+      {showCreateModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 px-4">
+          <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl">
+            <div className="flex items-center justify-between">
+              <h2 className="text-lg font-bold text-slate-900">
+                {t("createModalTitle")}
+              </h2>
+              <button
+                type="button"
+                onClick={() => setShowCreateModal(false)}
+                className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600 cursor-pointer"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            <form onSubmit={handleCreate} className="mt-5 space-y-4">
+              <div>
+                <label className="block text-sm font-medium text-slate-700">
+                  {t("resumeTitleLabel")}
+                </label>
+                <input
+                  type="text"
+                  value={newTitle}
+                  onChange={(e) => setNewTitle(e.target.value)}
+                  placeholder={t("resumeTitlePlaceholder")}
+                  className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-[#1e3a5f] focus:ring-2 focus:ring-[#1e3a5f]/15"
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-slate-700">
+                  {t("templateLabel")}
+                </label>
+                <div className="mt-2 grid gap-2">
+                  {(
+                    ["arabic-rtl", "english-ltr", "bilingual"] as const
+                  ).map((tpl) => (
+                    <label
+                      key={tpl}
+                      className={`flex items-center justify-between rounded-xl border px-3.5 py-2.5 text-sm cursor-pointer transition ${
+                        newTemplate === tpl
+                          ? "border-[#1e3a5f] bg-[#1e3a5f]/5 font-semibold text-[#1e3a5f]"
+                          : "border-slate-200 text-slate-700 hover:bg-slate-50"
+                      }`}
+                    >
+                      <span>{t(`templates.${tpl}`)}</span>
+                      <input
+                        type="radio"
+                        name="template"
+                        value={tpl}
+                        checked={newTemplate === tpl}
+                        onChange={() => setNewTemplate(tpl)}
+                        className="accent-[#1e3a5f]"
+                      />
+                    </label>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex items-center justify-end gap-2.5 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setShowCreateModal(false)}
+                  className="rounded-xl border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 cursor-pointer"
+                >
+                  {tCommon("cancel")}
+                </button>
+                <button
+                  type="submit"
+                  disabled={creating}
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#1e3a5f] px-4 py-2 text-sm font-semibold text-white hover:bg-[#162d4a] disabled:opacity-60 cursor-pointer"
+                >
+                  {creating && <Loader2 className="h-4 w-4 animate-spin" />}
+                  <span>{tCommon("create")}</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* Rename Modal */}
+      {renameTarget && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 px-4">
+          <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl">
+            <div className="flex items-center justify-between">
+              <h2 className="text-lg font-bold text-slate-900">
+                {t("renameModalTitle")}
+              </h2>
+              <button
+                type="button"
+                onClick={() => setRenameTarget(null)}
+                className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600 cursor-pointer"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            <form onSubmit={handleRename} className="mt-5 space-y-4">
+              <div>
+                <label className="block text-sm font-medium text-slate-700">
+                  {t("resumeTitleLabel")}
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={renameValue}
+                  onChange={(e) => setRenameValue(e.target.value)}
+                  className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-[#1e3a5f] focus:ring-2 focus:ring-[#1e3a5f]/15"
+                />
+              </div>
+
+              <div className="flex items-center justify-end gap-2.5 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setRenameTarget(null)}
+                  className="rounded-xl border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 cursor-pointer"
+                >
+                  {tCommon("cancel")}
+                </button>
+                <button
+                  type="submit"
+                  disabled={renaming}
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#1e3a5f] px-4 py-2 text-sm font-semibold text-white hover:bg-[#162d4a] disabled:opacity-60 cursor-pointer"
+                >
+                  {renaming && <Loader2 className="h-4 w-4 animate-spin" />}
+                  <span>{tCommon("save")}</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* Delete Confirmation Modal */}
+      {deleteTarget && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 px-4">
+          <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl">
+            <h2 className="text-lg font-bold text-slate-900">
+              {t("deleteConfirmTitle")}
+            </h2>
+            <p className="mt-2 text-sm text-slate-600">
+              {t("deleteConfirmMessage", { title: deleteTarget.title })}
+            </p>
+
+            <div className="mt-6 flex items-center justify-end gap-2.5">
+              <button
+                type="button"
+                onClick={() => setDeleteTarget(null)}
+                className="rounded-xl border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 cursor-pointer"
+              >
+                {tCommon("cancel")}
+              </button>
+              <button
+                type="button"
+                disabled={deleting}
+                onClick={handleDelete}
+                className="inline-flex items-center gap-2 rounded-xl bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700 disabled:opacity-60 cursor-pointer"
+              >
+                {deleting && <Loader2 className="h-4 w-4 animate-spin" />}
+                <span>{tCommon("delete")}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

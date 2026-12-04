@@ -1,0 +1,442 @@
+{
+  "brand": {
+    "name": "CVBuilder",
+    "tagline": "Arabic-first, ATS-friendly resume builder tailored for Jordan & the Arab world"
+  },
+  "common": {
+    "switchLanguage": "العربية",
+    "arabic": "العربية",
+    "english": "English",
+    "loading": "Loading...",
+    "save": "Save",
+    "saving": "Saving...",
+    "saved": "Saved",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "duplicate": "Duplicate",
+    "rename": "Rename",
+    "create": "Create",
+    "open": "Open",
+    "back": "Back",
+    "jod": "JOD",
+    "errorGeneric": "Something went wrong. Please try again."
+  },
+  "nav": {
+    "features": "Features",
+    "templates": "Templates",
+    "pricing": "Pricing",
+    "login": "Log in",
+    "signup": "Sign up",
+    "dashboard": "My Resumes",
+    "adminPayments": "Payments Admin",
+    "upgrade": "Upgrade",
+    "logout": "Log out"
+  },
+  "landing": {
+    "badge": "Tailored for Jordan & Gulf Job Markets",
+    "title": "Build an ATS-friendly resume that lands interviews faster",
+    "subtitle": "True Arabic RTL, English LTR, and Bilingual templates, real-time A4 preview, and Google Gemini AI bullet enhancement.",
+    "ctaPrimary": "Start Free Now",
+    "ctaSecondary": "Explore Templates",
+    "freeNote": "Includes 1 free PDF download upon sign up",
+    "featuresTitle": "Everything you need to pass ATS screening",
+    "features": {
+      "rtl": {
+        "title": "True Arabic RTL & Bilingual Support",
+        "description": "Authentic right-to-left typography powered by local Arabic fonts (Cairo, Tajawal, Noto Sans Arabic) across Arabic, English, and Bilingual templates."
+      },
+      "ats": {
+        "title": "Strict ATS Compliance",
+        "description": "Real selectable text and semantic HTML/CSS structure with zero table-based layouts or text trapped inside images."
+      },
+      "ai": {
+        "title": "Google Gemini AI Enhancer",
+        "description": "Rewrite weak summaries and experience bullets into measurable, achievement-focused statements in Arabic or English."
+      },
+      "regional": {
+        "title": "Jordan & Gulf Optional Fields",
+        "description": "Individually toggle profile photo, nationality, date of birth, and marital status to match regional employer expectations."
+      }
+    },
+    "templatesTitle": "Three ATS-Tested A4 Templates",
+    "templates": {
+      "arabicRtl": {
+        "title": "Arabic Professional (RTL)",
+        "description": "Clean right-to-left layout built for companies and institutions across Jordan and the Gulf."
+      },
+      "englishLtr": {
+        "title": "English Standard (LTR)",
+        "description": "Crisp A4 left-to-right layout tailored for tech firms and multinational employers."
+      },
+      "bilingual": {
+        "title": "Bilingual (Arabic + English)",
+        "description": "Structured dual-language headers and details designed cleanly without breaking ATS parsers."
+      }
+    },
+    "pricingTitle": "Simple JOD Pricing via CliQ",
+    "pricing": {
+      "free": {
+        "name": "Free Tier",
+        "price": "0",
+        "period": "Free",
+        "description": "Ideal for trying the editor and creating your first resume.",
+        "features": [
+          "Full access to the editor and all 3 templates",
+          "AI content enhancer (20 requests/day)",
+          "1 free PDF download (with subtle watermark)"
+        ]
+      },
+      "single": {
+        "name": "Single Resume Pass",
+        "price": "2",
+        "period": "One-time",
+        "description": "Ready for immediate job applications with a clean PDF.",
+        "features": [
+          "1 watermark-free PDF download credit",
+          "Unlimited editing before exporting",
+          "Easy payment via CliQ"
+        ]
+      },
+      "pro": {
+        "name": "Monthly Pro",
+        "price": "5",
+        "period": "per month",
+        "description": "Best for active job seekers tailoring multiple resumes.",
+        "features": [
+          "Unlimited watermark-free PDF downloads for 30 days",
+          "Higher AI limit (100 requests/day)",
+          "Fast CliQ transfer activation"
+        ]
+      }
+    }
+  },
+  "auth": {
+    "loginTitle": "Welcome back",
+    "loginSubtitle": "Sign in to manage and update your resumes",
+    "signupTitle": "Create your account",
+    "signupSubtitle": "Includes 1 free PDF download credit on signup",
+    "forgotTitle": "Reset your password",
+    "forgotSubtitle": "Enter your email and we will send you a password reset link",
+    "resetTitle": "Set a new password",
+    "resetSubtitle": "Choose a strong password for your account",
+    "fullName": "Full name",
+    "fullNamePlaceholder": "e.g. Ahmad Al-Omari",
+    "email": "Email address",
+    "emailPlaceholder": "name@example.com",
+    "password": "Password",
+    "confirmPassword": "Confirm password",
+    "forgotPasswordLink": "Forgot password?",
+    "loginButton": "Log in",
+    "signupButton": "Create account",
+    "sendResetButton": "Send reset link",
+    "updatePasswordButton": "Update password",
+    "orDivider": "or",
+    "googleButton": "Continue with Google",
+    "noAccount": "Don't have an account?",
+    "hasAccount": "Already have an account?",
+    "backToLogin": "Back to log in",
+    "signupSuccess": "Account created! Check your inbox if email verification is enabled.",
+    "resetEmailSent": "Password reset instructions have been sent to your email.",
+    "passwordUpdated": "Password updated successfully. You can now continue.",
+    "passwordMismatch": "Passwords do not match.",
+    "passwordTooShort": "Password must be at least 6 characters.",
+    "oauthCallbackError": "Could not complete sign in. Please try again."
+  },
+  "dashboard": {
+    "title": "My Resumes",
+    "subtitle": "Create and manage all tailored versions of your resume",
+    "newResume": "New Resume",
+    "emptyTitle": "No resumes yet",
+    "emptyDescription": "Create your first ATS-compliant resume in Arabic, English, or Bilingual format.",
+    "createFirst": "Create your first resume",
+    "lastUpdated": "Last updated:",
+    "openEditor": "Edit",
+    "duplicateSuccess": "Resume duplicated",
+    "deleteConfirmTitle": "Delete Resume",
+    "deleteConfirmMessage": "Are you sure you want to delete \"{title}\"? This action cannot be undone.",
+    "createModalTitle": "Create New Resume",
+    "renameModalTitle": "Rename Resume",
+    "resumeTitleLabel": "Resume Title",
+    "resumeTitlePlaceholder": "e.g. Software Engineer CV - Amman",
+    "templateLabel": "Base Template",
+    "templates": {
+      "arabic-rtl": "Arabic Professional (RTL)",
+      "english-ltr": "English Standard (LTR)",
+      "bilingual": "Bilingual (Arabic + English)"
+    },
+    "credits": {
+      "proActive": "Monthly Pro Active",
+      "paidCredits": "{count} watermark-free credit(s)",
+      "freeCredits": "{count} free download left",
+      "noCredits": "No download credits"
+    },
+    "defaultResumeTitle": "My Resume",
+    "copyPrefix": "Copy of "
+  },
+  "editor": {
+    "backToDashboard": "My Resumes",
+    "tabEdit": "Edit Resume",
+    "tabPreview": "A4 Preview",
+    "saveStatus": {
+      "saved": "Saved",
+      "saving": "Saving...",
+      "unsaved": "Unsaved changes",
+      "error": "Save failed"
+    },
+    "retrySave": "Retry",
+    "exportPdf": "Export PDF",
+    "exportingPdf": "Generating PDF...",
+    "insufficientCredits": "You have used your download credits. Purchase a Single Pass (2 JOD) or Monthly Pro (5 JOD) via CliQ.",
+    "upgradeNow": "Upgrade via CliQ",
+    "pdfError": "Could not generate PDF. Please try again.",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "showSection": "Show section",
+    "hideSection": "Hide section",
+    "hiddenBadge": "Hidden",
+    "addItem": "Add item",
+    "addBullet": "Add bullet",
+    "removeBullet": "Remove bullet",
+    "personal": {
+      "title": "Personal Information",
+      "subtitle": "Core contact details and optional Jordan/Gulf fields",
+      "fullName": "Full Name",
+      "fullNameEn": "Full Name (English)",
+      "jobTitle": "Job Title",
+      "jobTitleEn": "Job Title (English)",
+      "email": "Email",
+      "phone": "Phone",
+      "location": "City / Country",
+      "locationEn": "City / Country (English)",
+      "linkedin": "LinkedIn URL",
+      "website": "Website / GitHub",
+      "regionalTitle": "Optional Fields for Jordan & Gulf",
+      "showPhoto": "Show Profile Photo",
+      "photoUrl": "Photo URL or Upload",
+      "uploadPhoto": "Upload Photo",
+      "uploadingPhoto": "Uploading...",
+      "photoHint": "PNG, JPG, or WebP up to 2MB",
+      "showNationality": "Show Nationality",
+      "nationality": "Nationality",
+      "nationalityEn": "Nationality (English)",
+      "showDateOfBirth": "Show Date of Birth",
+      "dateOfBirth": "Date of Birth",
+      "showMaritalStatus": "Show Marital Status",
+      "maritalStatus": "Marital Status",
+      "maritalStatusEn": "Marital Status (English)"
+    },
+    "sections": {
+      "summary": "Professional Summary",
+      "experience": "Work Experience",
+      "education": "Education",
+      "skills": "Skills",
+      "projects": "Projects",
+      "certifications": "Certifications",
+      "courses": "Training Courses",
+      "languages": "Languages"
+    },
+    "summary": {
+      "label": "Concise Professional Summary (3-4 lines)",
+      "labelEn": "Professional Summary (English)",
+      "placeholder": "Summarize your experience, domain expertise, and measurable achievements..."
+    },
+    "experience": {
+      "jobTitle": "Job Title",
+      "jobTitleEn": "Job Title (English)",
+      "company": "Company / Organization",
+      "companyEn": "Company (English)",
+      "location": "Location",
+      "startDate": "Start Date",
+      "endDate": "End Date",
+      "isCurrent": "Currently working here",
+      "bullets": "Key Responsibilities & Achievements",
+      "bulletPlaceholder": "e.g. Redesigned checkout flow, increasing conversion by 18%...",
+      "empty": "Add your work experience or internships."
+    },
+    "education": {
+      "degree": "Degree & Major",
+      "degreeEn": "Degree & Major (English)",
+      "institution": "University / Institution",
+      "institutionEn": "Institution (English)",
+      "location": "Location",
+      "startDate": "Start Year",
+      "endDate": "Graduation Year",
+      "gpa": "GPA (optional)",
+      "details": "Additional Details (optional)",
+      "empty": "Add your academic qualifications."
+    },
+    "skills": {
+      "category": "Skill Group Name",
+      "categoryEn": "Group Name (English)",
+      "items": "Skills (press Enter or add)",
+      "itemPlaceholder": "Add a skill and press Enter",
+      "addSkill": "Add",
+      "empty": "Add your technical and soft skill groups."
+    },
+    "projects": {
+      "name": "Project Name",
+      "nameEn": "Project Name (English)",
+      "role": "Your Role",
+      "url": "Project URL (optional)",
+      "startDate": "Start",
+      "endDate": "End",
+      "bullets": "Project Highlights",
+      "bulletPlaceholder": "Describe the technical challenge and measurable outcome...",
+      "empty": "Add personal, academic, or freelance projects."
+    },
+    "certifications": {
+      "name": "Certification Name",
+      "issuer": "Issuing Organization",
+      "date": "Issue Date",
+      "credentialUrl": "Credential URL (optional)",
+      "empty": "Add professional certifications."
+    },
+    "courses": {
+      "name": "Course Name",
+      "provider": "Training Provider",
+      "date": "Date",
+      "hours": "Hours (optional)",
+      "empty": "Add training courses and workshops."
+    },
+    "languages": {
+      "name": "Language",
+      "nameEn": "Language (English)",
+      "proficiency": "Proficiency",
+      "levels": {
+        "native": "Native",
+        "fluent": "Fluent",
+        "advanced": "Advanced",
+        "intermediate": "Intermediate",
+        "basic": "Basic"
+      },
+      "empty": "Add languages you speak."
+    },
+    "style": {
+      "title": "Template & Styling",
+      "template": "Template",
+      "accentColor": "Accent Color (ATS-Safe)",
+      "fontFamily": "Font Family",
+      "fontSize": "Font Size",
+      "sizes": {
+        "sm": "Small",
+        "md": "Medium",
+        "lg": "Large"
+      },
+      "spacing": "Section Spacing",
+      "spacings": {
+        "compact": "Compact",
+        "normal": "Normal",
+        "relaxed": "Relaxed"
+      },
+      "zoomFit": "Fit",
+      "zoomActual": "100%"
+    }
+  },
+  "ai": {
+    "improveButton": "Improve with AI",
+    "improving": "Improving...",
+    "suggestionTitle": "AI Suggestion (Gemini)",
+    "accept": "Accept",
+    "edit": "Edit",
+    "reject": "Reject",
+    "emptyText": "Please enter some text first so AI can improve it.",
+    "remainingQuota": "Remaining today: {remaining} / {limit}",
+    "rateLimited": "Daily AI limit reached ({limit} requests/day).",
+    "serviceError": "AI enhancement service is temporarily unavailable. Please try again shortly."
+  },
+  "billing": {
+    "modalTitle": "Upgrade via CliQ",
+    "modalSubtitle": "Two quick steps to unlock watermark-free ATS PDF downloads",
+    "step1Label": "1. Choose Plan",
+    "step2Label": "2. CliQ Transfer",
+    "continueToTransfer": "Continue to CliQ Transfer",
+    "changePlan": "Change plan",
+    "selectedBadge": "Selected",
+    "plans": {
+      "single_pass": {
+        "title": "Single CV Download",
+        "price": "2.00 JOD",
+        "period": "One-time",
+        "badge": "One-time",
+        "desc": "Remove watermark for 1 clean CV export",
+        "features": [
+          "Removes watermark for 1 PDF export",
+          "Clean, ATS-ready A4 PDF",
+          "Unlimited edits before downloading"
+        ]
+      },
+      "monthly_pro": {
+        "title": "Monthly Unlimited",
+        "price": "5.00 JOD",
+        "period": "/ month",
+        "badge": "Best Value",
+        "desc": "Unlimited PDF exports & full AI enhancements",
+        "features": [
+          "Unlimited watermark-free PDF downloads for 30 days",
+          "Full AI text improvements (100 requests/day)",
+          "Priority activation & support"
+        ]
+      }
+    },
+    "pendingBannerTitle": "You have a payment under review",
+    "pendingBannerDesc": "We received your {amount} JOD ({plan}) request and are verifying it now. Your credits will activate within minutes—no need to submit again.",
+    "cliqInstructions": "CliQ Transfer Details",
+    "cliqInstructionsHint": "Open your banking app, transfer the exact amount to the alias below, then upload your receipt screenshot.",
+    "cliqAliasLabel": "CliQ Alias",
+    "cliqBankLabel": "Bank Name",
+    "amountLabel": "Exact Amount to Transfer",
+    "copyAlias": "Copy Alias",
+    "copied": "Copied!",
+    "senderName": "Sender Name (as shown in your banking app)",
+    "senderNamePlaceholder": "e.g. Ahmad Mohammad Al-Omari",
+    "cliqReference": "CliQ Reference Number (Optional)",
+    "cliqReferencePlaceholder": "e.g. CLQ-839201 (optional if receipt is attached)",
+    "receiptLabel": "Receipt Screenshot",
+    "dropzoneTitle": "Drag & drop receipt here, or tap to upload",
+    "dropzoneHint": "PNG, JPG, WebP, or PDF — up to 5MB",
+    "uploadingReceipt": "Uploading receipt...",
+    "receiptUploaded": "Receipt attached",
+    "changeReceipt": "Change",
+    "removeReceipt": "Remove",
+    "receiptFileError": "Please upload a PNG, JPG, WebP, or PDF file up to 5MB.",
+    "proofRequiredError": "Please upload a receipt screenshot or enter a CliQ reference number.",
+    "senderRequiredError": "Please enter the sender name as shown in your banking app.",
+    "submitRequest": "Confirm & Submit Payment",
+    "submitting": "Submitting...",
+    "successTitle": "Payment Submitted — Under Review",
+    "successSubtitle": "Your transfer is being verified and your account will be activated within minutes.",
+    "doneButton": "Done",
+    "submitAnother": "Submit another request",
+    "recentRequests": "Your Payment History",
+    "statuses": {
+      "pending": "Under Review",
+      "approved": "Approved",
+      "rejected": "Rejected"
+    }
+  },
+  "adminPayments": {
+    "title": "CliQ Payments Admin",
+    "subtitle": "Review manual CliQ transfer requests and grant credits or Pro subscriptions",
+    "filterAll": "All",
+    "filterPending": "Pending",
+    "filterApproved": "Approved",
+    "filterRejected": "Rejected",
+    "empty": "No payment requests match this filter.",
+    "userLabel": "User",
+    "planLabel": "Plan",
+    "amountLabel": "Amount",
+    "referenceLabel": "Reference",
+    "senderLabel": "Sender",
+    "receiptLabel": "Receipt",
+    "viewReceipt": "View receipt",
+    "noReceipt": "No receipt uploaded",
+    "notesPlaceholder": "Admin notes (optional)",
+    "approve": "Approve & Credit",
+    "reject": "Reject"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "Sorry, the page you are looking for does not exist.",
+    "backHome": "Back to home"
+  }
+}
