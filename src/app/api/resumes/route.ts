@@ -39,6 +39,18 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
+  const { count: resumeCount } = await supabase
+    .from("resumes")
+    .select("*", { count: "exact", head: true })
+    .eq("user_id", user.id);
+
+  if ((resumeCount ?? 0) >= 50) {
+    return NextResponse.json(
+      { error: "Maximum resume limit (50) reached for this account" },
+      { status: 429 }
+    );
+  }
+
   const body = (await request.json().catch(() => ({}))) as {
     title?: unknown;
     template?: unknown;

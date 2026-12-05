@@ -7,6 +7,7 @@ import {
 } from "@/lib/resume/normalize";
 import { renderResumeHtml } from "@/lib/pdf/render-html";
 import { generatePdfFromHtml } from "@/lib/pdf/browser";
+import { checkRateLimit } from "@/lib/rate-limit";
 import { isValidUuid } from "@/lib/validation";
 import type { ProfileRow, ResumeRow } from "@/types/database";
 
@@ -22,6 +23,17 @@ export async function POST(request: Request) {
 
     if (!user) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
+    const burstLimit = checkRateLimit(`pdf:${user.id}`, 5, 60_000);
+    if (!burstLimit.allowed) {
+      return NextResponse.json(
+        { error: "Too many PDF export requests. Please wait a moment." },
+        {
+          status: 429,
+          headers: { "Retry-After": String(burstLimit.retryAfterSeconds) },
+        }
+      );
     }
 
     const body = (await request.json().catch(() => ({}))) as {
