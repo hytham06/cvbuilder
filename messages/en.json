@@ -138,8 +138,11 @@
     "hasAccount": "Already have an account?",
     "backToLogin": "Back to log in",
     "signupSuccess": "Account created! Check your inbox if email verification is enabled.",
-    "resetEmailSent": "Password reset instructions have been sent to your email.",
-    "passwordUpdated": "Password updated successfully. You can now continue.",
+    "resetEmailSent": "Password reset link sent! Please check your inbox (and spam/junk folder) to continue.",
+    "resetRateLimited": "Too many reset requests. Please wait a minute before trying again.",
+    "resetSessionMissing": "Your reset link is invalid or has expired. Please request a new reset link.",
+    "requestNewLink": "Request a new reset link",
+    "passwordUpdated": "Password updated successfully! Redirecting you to your dashboard...",
     "passwordMismatch": "Passwords do not match.",
     "passwordTooShort": "Password must be at least 6 characters.",
     "oauthCallbackError": "Could not complete sign in. Please try again."

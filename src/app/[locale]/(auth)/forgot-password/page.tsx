@@ -40,7 +40,17 @@ export default function ForgotPasswordPage() {
       );
 
       if (resetError) {
-        setError(resetError.message);
+        const lower = resetError.message.toLowerCase();
+        if (
+          resetError.status === 429 ||
+          lower.includes("rate limit") ||
+          lower.includes("security purposes") ||
+          lower.includes("too many")
+        ) {
+          setError(t("resetRateLimited"));
+        } else {
+          setError(resetError.message);
+        }
         setLoading(false);
         return;
       }
