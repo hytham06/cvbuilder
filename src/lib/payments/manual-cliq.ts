@@ -53,8 +53,8 @@ export class ManualCliQProvider implements PaymentProvider {
       payment: data,
       mode: "manual_transfer",
       instructions: {
-        cliqAlias: process.env.NEXT_PUBLIC_CLIQ_ALIAS ?? "CVBUILDERJO",
-        bankName: process.env.NEXT_PUBLIC_CLIQ_BANK_NAME ?? "Arab Bank",
+        cliqAlias: process.env.NEXT_PUBLIC_CLIQ_ALIAS ?? "",
+        bankName: process.env.NEXT_PUBLIC_CLIQ_BANK_NAME ?? "",
         amountJod: planConfig.amountJod,
       },
     };
