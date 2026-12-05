@@ -130,6 +130,9 @@ export default async function HomePage({
             <a href="#pricing" className="hover:text-slate-900 transition">
               {tNav("pricing")}
             </a>
+            <Link href="/blog" className="hover:text-slate-900 transition">
+              {tNav("guides")}
+            </Link>
           </nav>
 
           <div className="flex items-center gap-2.5">
@@ -324,7 +327,17 @@ export default async function HomePage({
       </main>
 
       <footer className="border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-500">
-        {tBrand("name")} — {tBrand("tagline")}
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-4 px-4">
+          <span>
+            {tBrand("name")} — {tBrand("tagline")}
+          </span>
+          <Link
+            href="/blog"
+            className="font-semibold text-[#1e3a5f] hover:underline"
+          >
+            {tNav("guides")}
+          </Link>
+        </div>
       </footer>
     </div>
   );

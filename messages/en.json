@@ -25,6 +25,7 @@
     "features": "Features",
     "templates": "Templates",
     "pricing": "Pricing",
+    "guides": "Guides",
     "login": "Log in",
     "signup": "Sign up",
     "dashboard": "My Resumes",
@@ -434,6 +435,19 @@
     "notesPlaceholder": "Admin notes (optional)",
     "approve": "Approve & Credit",
     "reject": "Reject"
+  },
+  "blog": {
+    "badge": "Career & ATS Resume Guides",
+    "title": "Practical Guides to Pass ATS Screening in Jordan & the Gulf",
+    "subtitle": "Actionable advice on Arabic RTL, English LTR, and bilingual resume formatting, keywords, and AI-assisted writing.",
+    "readMore": "Read guide",
+    "minRead": "{minutes} min read",
+    "backToGuides": "Back to all guides",
+    "proTip": "Pro Tip",
+    "relatedGuides": "More Career Guides",
+    "ctaTitle": "Ready to put these tips into action?",
+    "ctaDescription": "Use CVBuilder's ATS-compliant Arabic, English, and Bilingual A4 templates with built-in Google Gemini AI enhancement.",
+    "ctaButton": "Build Your ATS-Ready CV Now"
   },
   "notFound": {
     "title": "Page not found",
