@@ -53,8 +53,9 @@ export class ManualCliQProvider implements PaymentProvider {
       payment: data,
       mode: "manual_transfer",
       instructions: {
-        cliqAlias: process.env.NEXT_PUBLIC_CLIQ_ALIAS ?? "",
-        bankName: process.env.NEXT_PUBLIC_CLIQ_BANK_NAME ?? "",
+        cliqAlias: process.env.NEXT_PUBLIC_CLIQ_ALIAS || "HYTHAM079",
+        bankName:
+          process.env.NEXT_PUBLIC_CLIQ_BANK_NAME || "Orange Money Wallet",
         amountJod: planConfig.amountJod,
       },
     };

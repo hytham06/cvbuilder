@@ -57,8 +57,8 @@ export function CliqCheckoutModal({
   const tCommon = useTranslations("common");
   const locale = useLocale();
 
-  const cliqAlias = process.env.NEXT_PUBLIC_CLIQ_ALIAS ?? "";
-  const cliqBank = process.env.NEXT_PUBLIC_CLIQ_BANK_NAME ?? "";
+  const cliqAlias = process.env.NEXT_PUBLIC_CLIQ_ALIAS || "HYTHAM079";
+  const cliqBank = t("cliqWalletName");
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
