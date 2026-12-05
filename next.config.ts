@@ -9,7 +9,10 @@ const nextConfig: NextConfig = {
   },
   serverExternalPackages: ["@sparticuz/chromium", "puppeteer-core"],
   outputFileTracingIncludes: {
-    "/api/pdf/generate": ["./public/fonts/**/*"],
+    "/api/pdf/generate": [
+      "./public/fonts/**/*",
+      "./node_modules/@sparticuz/chromium/bin/**/*",
+    ],
   },
   turbopack: {
     rules: {

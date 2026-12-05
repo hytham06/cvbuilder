@@ -39,7 +39,14 @@ function resolveLocalChromeExecutable(): string {
 
 export async function generatePdfFromHtml(html: string): Promise<Buffer> {
   const isServerlessLinux =
-    Boolean(process.env.VERCEL) || process.platform === "linux";
+    Boolean(process.env.VERCEL) ||
+    Boolean(process.env.NETLIFY) ||
+    process.platform === "linux";
+
+  if (isServerlessLinux) {
+    // Skip SwiftShader WebGL inflation for faster cold starts on Netlify/Vercel Functions
+    chromium.setGraphicsMode = false;
+  }
 
   const executablePath = isServerlessLinux
     ? await chromium.executablePath()
@@ -49,6 +56,7 @@ export async function generatePdfFromHtml(html: string): Promise<Buffer> {
     args: isServerlessLinux
       ? chromium.args
       : ["--no-sandbox", "--disable-setuid-sandbox", "--disable-gpu"],
+    defaultViewport: { width: 794, height: 1123 },
     executablePath,
     headless: true,
   });

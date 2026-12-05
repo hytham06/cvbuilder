@@ -4,3 +4,6 @@
 
 [build.environment]
   SECRETS_SCAN_OMIT_KEYS = "NEXT_PUBLIC_CLIQ_ALIAS,NEXT_PUBLIC_CLIQ_BANK_NAME,NEXT_PUBLIC_SUPABASE_URL,NEXT_PUBLIC_SUPABASE_ANON_KEY,NEXT_PUBLIC_APP_URL"
+
+[functions]
+  included_files = ["public/fonts/**", "node_modules/@sparticuz/chromium/bin/**"]
