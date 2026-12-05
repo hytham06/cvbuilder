@@ -24,18 +24,72 @@ export default function ResetPasswordPage() {
     const supabase = createClient();
     let mounted = true;
 
-    supabase.auth
-      .getSession()
-      .then(({ data }) => {
+    async function initRecoverySession() {
+      try {
+        // Handle implicit hash tokens (#access_token=...&refresh_token=...&type=recovery)
+        if (typeof window !== "undefined" && window.location.hash) {
+          const hashParams = new URLSearchParams(
+            window.location.hash.replace(/^#/, "")
+          );
+          const accessToken = hashParams.get("access_token");
+          const refreshToken = hashParams.get("refresh_token");
+          if (accessToken && refreshToken) {
+            const { data: sessionData, error: setErr } =
+              await supabase.auth.setSession({
+                access_token: accessToken,
+                refresh_token: refreshToken,
+              });
+            if (!setErr && sessionData.session && mounted) {
+              // Clean tokens from URL bar
+              window.history.replaceState(null, "", window.location.pathname);
+              setHasSession(true);
+              setCheckingSession(false);
+              return;
+            }
+          }
+        }
+
+        // Handle direct token_hash or code query params if opened directly on /reset-password
+        if (typeof window !== "undefined" && window.location.search) {
+          const params = new URLSearchParams(window.location.search);
+          const tokenHash = params.get("token_hash");
+          const code = params.get("code");
+
+          if (tokenHash) {
+            const { error: otpErr } = await supabase.auth.verifyOtp({
+              type: "recovery",
+              token_hash: tokenHash,
+            });
+            if (!otpErr && mounted) {
+              window.history.replaceState(null, "", window.location.pathname);
+              setHasSession(true);
+              setCheckingSession(false);
+              return;
+            }
+          } else if (code) {
+            const { error: codeErr } =
+              await supabase.auth.exchangeCodeForSession(code);
+            if (!codeErr && mounted) {
+              window.history.replaceState(null, "", window.location.pathname);
+              setHasSession(true);
+              setCheckingSession(false);
+              return;
+            }
+          }
+        }
+
+        const { data } = await supabase.auth.getSession();
         if (!mounted) return;
         setHasSession(Boolean(data.session));
         setCheckingSession(false);
-      })
-      .catch(() => {
+      } catch {
         if (!mounted) return;
         setHasSession(false);
         setCheckingSession(false);
-      });
+      }
+    }
+
+    void initRecoverySession();
 
     const {
       data: { subscription },
