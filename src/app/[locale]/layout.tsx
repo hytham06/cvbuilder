@@ -109,6 +109,9 @@ export async function generateMetadata({
       title: seo.title,
       description: seo.description,
     },
+    verification: {
+      google: "xO1NBJKGZBOoYWBO-rH3WQo0jO5BJOuODSHo687qTvU",
+    },
     robots: {
       index: true,
       follow: true,
