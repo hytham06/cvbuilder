@@ -6,9 +6,13 @@ import {
   SlidersHorizontal,
   Sparkles,
 } from "lucide-react";
+import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { LocaleSwitcher } from "@/components/LocaleSwitcher";
+import { LandingJsonLd } from "@/components/seo/LandingJsonLd";
 import { Link } from "@/i18n/navigation";
+import { routing, type AppLocale } from "@/i18n/routing";
+import { LANDING_FAQS } from "@/lib/seo";
 
 export default async function HomePage({
   params,
@@ -16,7 +20,11 @@ export default async function HomePage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  setRequestLocale(locale);
+  const safeLocale: AppLocale = hasLocale(routing.locales, locale)
+    ? locale
+    : routing.defaultLocale;
+  setRequestLocale(safeLocale);
+  const faqs = LANDING_FAQS[safeLocale];
 
   const t = await getTranslations("landing");
   const tNav = await getTranslations("nav");
@@ -99,6 +107,7 @@ export default async function HomePage({
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+      <LandingJsonLd locale={safeLocale} />
       {/* Header */}
       <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/90 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
@@ -279,6 +288,37 @@ export default async function HomePage({
                 </ul>
               </div>
             ))}
+          </div>
+        </section>
+
+        {/* FAQ Section (matches FAQPage JSON-LD) */}
+        <section
+          id="faq"
+          className="border-t border-slate-200/80 bg-white py-16"
+        >
+          <div className="mx-auto max-w-4xl px-4 sm:px-6">
+            <h2 className="text-center text-2xl font-bold text-slate-900 sm:text-3xl">
+              {t("faqTitle")}
+            </h2>
+
+            <div className="mt-8 space-y-3">
+              {faqs.map((faq) => (
+                <details
+                  key={faq.question}
+                  className="group rounded-2xl border border-slate-200 bg-slate-50/70 p-5"
+                >
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold text-slate-900 sm:text-base">
+                    <span>{faq.question}</span>
+                    <span className="text-slate-400 transition group-open:rotate-180">
+                      ▾
+                    </span>
+                  </summary>
+                  <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                    {faq.answer}
+                  </p>
+                </details>
+              ))}
+            </div>
           </div>
         </section>
       </main>

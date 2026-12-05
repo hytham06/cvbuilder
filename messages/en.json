@@ -74,6 +74,7 @@
       }
     },
     "pricingTitle": "Simple JOD Pricing via CliQ",
+    "faqTitle": "Frequently Asked Questions",
     "pricing": {
       "free": {
         "name": "Free Tier",
