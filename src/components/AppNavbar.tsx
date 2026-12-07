@@ -70,29 +70,29 @@ export function AppNavbar({ profile, isPro = false }: AppNavbarProps) {
   }
 
   return (
-    <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
+    <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/85 backdrop-blur-xl">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
         <div className="flex items-center gap-4">
           <Link href="/dashboard" className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#1e3a5f] text-white font-bold">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#090D16] text-white font-extrabold text-xs tracking-tight shadow-sm">
               CV
             </div>
-            <span className="text-lg font-bold tracking-tight text-slate-900">
+            <span className="text-lg font-extrabold tracking-tight text-[#090D16]">
               CVBuilder
             </span>
           </Link>
 
-          <nav className="hidden items-center gap-2 sm:flex">
+          <nav className="hidden items-center gap-1.5 sm:flex">
             <Link
               href="/dashboard"
-              className="rounded-lg px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-100"
+              className="rounded-xl px-3 py-1.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 hover:text-[#090D16]"
             >
               {tNav("dashboard")}
             </Link>
             {profile?.role === "admin" && (
               <Link
                 href="/admin/payments"
-                className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium text-indigo-700 hover:bg-indigo-50"
+                className="inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-sm font-semibold text-indigo-700 transition hover:bg-indigo-50"
               >
                 <ShieldCheck className="h-4 w-4" />
                 {tNav("adminPayments")}
@@ -107,9 +107,9 @@ export function AppNavbar({ profile, isPro = false }: AppNavbarProps) {
             <button
               type="button"
               onClick={() => setShowBilling(true)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-amber-300 bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-900 transition hover:bg-amber-100 cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#090D16] px-3.5 py-1.5 text-xs font-bold text-white shadow-xs transition hover:bg-slate-800 active:scale-[0.98] cursor-pointer"
             >
-              <CreditCard className="h-3.5 w-3.5 text-amber-700" />
+              <CreditCard className="h-3.5 w-3.5 text-emerald-400" />
               <span>{tNav("upgrade")}</span>
             </button>
           )}
@@ -118,7 +118,7 @@ export function AppNavbar({ profile, isPro = false }: AppNavbarProps) {
             type="button"
             onClick={handleLogout}
             disabled={loggingOut}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 disabled:opacity-60 cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200/90 bg-white/90 px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:border-slate-300 hover:bg-slate-50 disabled:opacity-60 cursor-pointer"
           >
             <LogOut className="h-4 w-4 text-slate-500" />
             <span className="hidden sm:inline">{tNav("logout")}</span>

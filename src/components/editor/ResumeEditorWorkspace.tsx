@@ -202,7 +202,7 @@ export function ResumeEditorWorkspace({
     if (saveStatus === "saving") {
       return (
         <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600">
-          <Loader2 className="h-3.5 w-3.5 animate-spin text-[#1e3a5f]" />
+          <Loader2 className="h-3.5 w-3.5 animate-spin text-[#090D16]" />
           <span>{t("saveStatus.saving")}</span>
         </span>
       );
@@ -243,12 +243,12 @@ export function ResumeEditorWorkspace({
   return (
     <div className="flex flex-1 flex-col">
       {/* Editor Sub-header */}
-      <div className="border-b border-slate-200 bg-white px-4 py-2.5 sm:px-6">
+      <div className="border-b border-slate-200/80 bg-white/90 backdrop-blur-xl px-4 py-2.5 sm:px-6">
         <div className="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0 flex-1">
             <Link
               href="/dashboard"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 shrink-0"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200/90 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-50 shrink-0"
             >
               <ArrowLeft className="h-3.5 w-3.5 rtl:rotate-180" />
               <span className="hidden sm:inline">{t("backToDashboard")}</span>
@@ -259,7 +259,7 @@ export function ResumeEditorWorkspace({
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               aria-label={t("backToDashboard")}
-              className="min-w-0 flex-1 max-w-xs rounded-lg border border-transparent bg-slate-50 px-2.5 py-1 text-sm font-bold text-slate-900 outline-none transition hover:border-slate-200 focus:border-[#1e3a5f] focus:bg-white"
+              className="min-w-0 flex-1 max-w-xs rounded-xl border border-transparent bg-slate-100/80 px-3 py-1.5 text-sm font-bold text-[#090D16] outline-none transition hover:border-slate-200 focus:border-[#090D16] focus:bg-white"
             />
 
             <div className="hidden sm:block shrink-0">{renderSaveBadge()}</div>
@@ -271,7 +271,7 @@ export function ResumeEditorWorkspace({
               type="button"
               disabled={exportingPdf}
               onClick={handleExportPdf}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#1e3a5f] px-3.5 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-[#162d4a] disabled:opacity-60 cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#090D16] px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-slate-800 active:scale-[0.98] disabled:opacity-60 cursor-pointer"
             >
               {exportingPdf ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -293,7 +293,7 @@ export function ResumeEditorWorkspace({
                 <button
                   type="button"
                   onClick={() => setShowBillingModal(true)}
-                  className="rounded-lg bg-[#1e3a5f] px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-[#162d4a] cursor-pointer"
+                  className="rounded-lg bg-[#090D16] px-2.5 py-1 text-[11px] font-bold text-white hover:bg-slate-800 cursor-pointer"
                 >
                   {t("upgradeNow")}
                 </button>
@@ -316,7 +316,7 @@ export function ResumeEditorWorkspace({
             onClick={() => setMobileTab("edit")}
             className={`inline-flex items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold transition cursor-pointer ${
               mobileTab === "edit"
-                ? "bg-[#1e3a5f] text-white"
+                ? "bg-[#090D16] text-white shadow-xs"
                 : "bg-slate-100 text-slate-700"
             }`}
           >
@@ -328,7 +328,7 @@ export function ResumeEditorWorkspace({
             onClick={() => setMobileTab("preview")}
             className={`inline-flex items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold transition cursor-pointer ${
               mobileTab === "preview"
-                ? "bg-[#1e3a5f] text-white"
+                ? "bg-[#090D16] text-white shadow-xs"
                 : "bg-slate-100 text-slate-700"
             }`}
           >
@@ -342,7 +342,7 @@ export function ResumeEditorWorkspace({
       <div className="flex-1 lg:grid lg:grid-cols-2 lg:overflow-hidden lg:h-[calc(100vh-112px)]">
         {/* Left / Start: Form Editor */}
         <div
-          className={`overflow-y-auto bg-slate-50 p-4 sm:p-6 space-y-4 ${
+          className={`overflow-y-auto bg-[#F8FAFC] p-4 sm:p-6 space-y-4 ${
             mobileTab === "edit" ? "block" : "hidden lg:block"
           }`}
         >

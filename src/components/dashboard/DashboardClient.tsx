@@ -201,7 +201,7 @@ export function DashboardClient({ initialResumes }: DashboardClientProps) {
       {/* Header row */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl">
+          <h1 className="text-2xl font-extrabold tracking-tight text-[#090D16] sm:text-3xl">
             {t("title")}
           </h1>
           <p className="mt-1 text-sm text-slate-600">{t("subtitle")}</p>
@@ -210,7 +210,7 @@ export function DashboardClient({ initialResumes }: DashboardClientProps) {
         <button
           type="button"
           onClick={() => setShowCreateModal(true)}
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1e3a5f] px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-[#162d4a] cursor-pointer"
+          className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#090D16] px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-slate-800 active:scale-[0.98] cursor-pointer"
         >
           <Plus className="h-4 w-4" />
           <span>{t("newResume")}</span>
@@ -225,11 +225,11 @@ export function DashboardClient({ initialResumes }: DashboardClientProps) {
 
       {/* Resumes Grid or Empty State */}
       {resumes.length === 0 ? (
-        <div className="mt-10 rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-slate-100 text-[#1e3a5f]">
+        <div className="mt-10 rounded-3xl border border-dashed border-slate-300 bg-white/90 p-12 text-center shadow-xs">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#090D16] text-emerald-400 shadow-sm">
             <FileText className="h-6 w-6" />
           </div>
-          <h2 className="mt-4 text-lg font-bold text-slate-900">
+          <h2 className="mt-4 text-lg font-extrabold text-[#090D16]">
             {t("emptyTitle")}
           </h2>
           <p className="mx-auto mt-1.5 max-w-md text-sm text-slate-600">
@@ -238,7 +238,7 @@ export function DashboardClient({ initialResumes }: DashboardClientProps) {
           <button
             type="button"
             onClick={() => setShowCreateModal(true)}
-            className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#1e3a5f] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#162d4a] cursor-pointer"
+            className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#090D16] px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-slate-800 active:scale-[0.98] cursor-pointer"
           >
             <Plus className="h-4 w-4" />
             <span>{t("createFirst")}</span>
@@ -251,16 +251,16 @@ export function DashboardClient({ initialResumes }: DashboardClientProps) {
             return (
               <div
                 key={resume.id}
-                className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition hover:border-slate-300 hover:shadow-sm"
+                className="group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white/95 p-5 shadow-xs transition duration-200 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md"
               >
                 <div>
                   <div className="flex items-start justify-between gap-2">
-                    <span className="inline-flex rounded-md bg-slate-100 px-2.5 py-1 text-xs font-semibold text-[#1e3a5f]">
+                    <span className="inline-flex rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-[11px] font-bold text-[#090D16]">
                       {t(`templates.${resume.template}`)}
                     </span>
                   </div>
 
-                  <h3 className="mt-3 text-lg font-bold text-slate-900 line-clamp-2">
+                  <h3 className="mt-3 text-lg font-extrabold tracking-tight text-[#090D16] line-clamp-2">
                     {resume.title}
                   </h3>
 
@@ -272,7 +272,7 @@ export function DashboardClient({ initialResumes }: DashboardClientProps) {
                 <div className="mt-5 flex items-center justify-between gap-2 border-t border-slate-100 pt-4">
                   <Link
                     href={`/editor/${resume.id}`}
-                    className="inline-flex items-center justify-center rounded-lg bg-[#1e3a5f] px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-[#162d4a]"
+                    className="inline-flex items-center justify-center rounded-xl bg-[#090D16] px-3.5 py-1.5 text-xs font-bold text-white shadow-xs transition hover:bg-slate-800"
                   >
                     {t("openEditor")}
                   </Link>
@@ -322,8 +322,8 @@ export function DashboardClient({ initialResumes }: DashboardClientProps) {
 
       {/* Create Modal */}
       {showCreateModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 px-4">
-          <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#090D16]/60 backdrop-blur-sm px-4">
+          <div className="w-full max-w-md rounded-3xl border border-slate-200/80 bg-white p-6 shadow-2xl">
             <div className="flex items-center justify-between">
               <h2 className="text-lg font-bold text-slate-900">
                 {t("createModalTitle")}
@@ -347,7 +347,7 @@ export function DashboardClient({ initialResumes }: DashboardClientProps) {
                   value={newTitle}
                   onChange={(e) => setNewTitle(e.target.value)}
                   placeholder={t("resumeTitlePlaceholder")}
-                  className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-[#1e3a5f] focus:ring-2 focus:ring-[#1e3a5f]/15"
+                  className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-[#090D16] focus:ring-2 focus:ring-[#090D16]/12"
                 />
               </div>
 
@@ -363,7 +363,7 @@ export function DashboardClient({ initialResumes }: DashboardClientProps) {
                       key={tpl}
                       className={`flex items-center justify-between rounded-xl border px-3.5 py-2.5 text-sm cursor-pointer transition ${
                         newTemplate === tpl
-                          ? "border-[#1e3a5f] bg-[#1e3a5f]/5 font-semibold text-[#1e3a5f]"
+                          ? "border-[#090D16] bg-[#090D16]/5 font-bold text-[#090D16]"
                           : "border-slate-200 text-slate-700 hover:bg-slate-50"
                       }`}
                     >
@@ -374,7 +374,7 @@ export function DashboardClient({ initialResumes }: DashboardClientProps) {
                         value={tpl}
                         checked={newTemplate === tpl}
                         onChange={() => setNewTemplate(tpl)}
-                        className="accent-[#1e3a5f]"
+                        className="accent-[#090D16]"
                       />
                     </label>
                   ))}
@@ -392,7 +392,7 @@ export function DashboardClient({ initialResumes }: DashboardClientProps) {
                 <button
                   type="submit"
                   disabled={creating}
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#1e3a5f] px-4 py-2 text-sm font-semibold text-white hover:bg-[#162d4a] disabled:opacity-60 cursor-pointer"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#090D16] px-4 py-2 text-sm font-bold text-white hover:bg-slate-800 disabled:opacity-60 cursor-pointer"
                 >
                   {creating && <Loader2 className="h-4 w-4 animate-spin" />}
                   <span>{tCommon("create")}</span>
@@ -405,8 +405,8 @@ export function DashboardClient({ initialResumes }: DashboardClientProps) {
 
       {/* Rename Modal */}
       {renameTarget && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 px-4">
-          <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#090D16]/60 backdrop-blur-sm px-4">
+          <div className="w-full max-w-md rounded-3xl border border-slate-200/80 bg-white p-6 shadow-2xl">
             <div className="flex items-center justify-between">
               <h2 className="text-lg font-bold text-slate-900">
                 {t("renameModalTitle")}
@@ -430,7 +430,7 @@ export function DashboardClient({ initialResumes }: DashboardClientProps) {
                   required
                   value={renameValue}
                   onChange={(e) => setRenameValue(e.target.value)}
-                  className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-[#1e3a5f] focus:ring-2 focus:ring-[#1e3a5f]/15"
+                  className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-[#090D16] focus:ring-2 focus:ring-[#090D16]/12"
                 />
               </div>
 
@@ -445,7 +445,7 @@ export function DashboardClient({ initialResumes }: DashboardClientProps) {
                 <button
                   type="submit"
                   disabled={renaming}
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#1e3a5f] px-4 py-2 text-sm font-semibold text-white hover:bg-[#162d4a] disabled:opacity-60 cursor-pointer"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#090D16] px-4 py-2 text-sm font-bold text-white hover:bg-slate-800 disabled:opacity-60 cursor-pointer"
                 >
                   {renaming && <Loader2 className="h-4 w-4 animate-spin" />}
                   <span>{tCommon("save")}</span>
@@ -458,8 +458,8 @@ export function DashboardClient({ initialResumes }: DashboardClientProps) {
 
       {/* Delete Confirmation Modal */}
       {deleteTarget && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 px-4">
-          <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#090D16]/60 backdrop-blur-sm px-4">
+          <div className="w-full max-w-md rounded-3xl border border-slate-200/80 bg-white p-6 shadow-2xl">
             <h2 className="text-lg font-bold text-slate-900">
               {t("deleteConfirmTitle")}
             </h2>

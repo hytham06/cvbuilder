@@ -42,13 +42,18 @@
 
 :root {
   --background: #f8fafc;
-  --foreground: #0f172a;
+  --foreground: #090d16;
+  --obsidian: #090d16;
+  --obsidian-surface: #0f1629;
+  --porcelain: #f8fafc;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: "Cairo", "Tajawal", "Noto Sans Arabic", system-ui, -apple-system, sans-serif;
+  --color-obsidian: var(--obsidian);
+  --color-obsidian-surface: var(--obsidian-surface);
+  --font-sans: "Cairo", "Inter", "Tajawal", "Noto Sans Arabic", system-ui, -apple-system, sans-serif;
   --font-cairo: "Cairo", system-ui, sans-serif;
   --font-tajawal: "Tajawal", system-ui, sans-serif;
   --font-noto-arabic: "Noto Sans Arabic", "Cairo", system-ui, sans-serif;
@@ -62,4 +67,56 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+}
+
+/* Subtle architectural grid for Obsidian hero & glass surfaces */
+.bg-obsidian-mesh {
+  background-color: #090d16;
+  background-image:
+    radial-gradient(ellipse 65% 55% at 50% -15%, rgba(16, 185, 129, 0.16), transparent 65%),
+    radial-gradient(ellipse 55% 45% at 85% 20%, rgba(99, 102, 241, 0.16), transparent 60%),
+    radial-gradient(ellipse 45% 40% at 15% 80%, rgba(14, 165, 233, 0.11), transparent 60%);
+}
+
+.bg-grid-dark {
+  background-size: 40px 40px;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+}
+
+.bg-porcelain-mesh {
+  background-color: #f8fafc;
+  background-image:
+    radial-gradient(ellipse 70% 50% at 50% 0%, rgba(15, 23, 42, 0.04), transparent 65%),
+    radial-gradient(ellipse 40% 35% at 90% 10%, rgba(16, 185, 129, 0.05), transparent 60%);
+}
+
+/* GPU-accelerated 3D utilities */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotateX(2deg) rotateY(-3deg);
+  }
+  50% {
+    transform: translateY(-8px) rotateX(-2deg) rotateY(3deg);
+  }
+}
+
+.animate-float-3d {
+  animation: floatSlow 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-3d {
+    animation: none;
+  }
 }
