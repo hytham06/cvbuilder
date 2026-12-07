@@ -9,9 +9,13 @@ import {
   Download,
   Edit3,
   Eye,
+  Layers,
   Loader2,
+  Target,
+  User,
 } from "lucide-react";
 import { Link, useRouter } from "@/i18n/navigation";
+import { computeResumeAtsScore } from "@/lib/resume/ats-score";
 import {
   normalizeResumeContent,
   normalizeResumeStyle,
@@ -54,6 +58,7 @@ export function ResumeEditorWorkspace({
 
   const [saveStatus, setSaveStatus] = useState<SaveStatus>("saved");
   const [mobileTab, setMobileTab] = useState<"edit" | "preview">("edit");
+  const [editorStep, setEditorStep] = useState<"all" | "personal" | "sections">("all");
   const [exportingPdf, setExportingPdf] = useState(false);
   const [pdfError, setPdfError] = useState<string | null>(null);
   const [needsUpgrade, setNeedsUpgrade] = useState(false);
@@ -240,15 +245,17 @@ export function ResumeEditorWorkspace({
     );
   }
 
+  const liveAtsScore = computeResumeAtsScore(content);
+
   return (
-    <div className="flex flex-1 flex-col">
+    <div className="flex flex-1 flex-col bg-[#F4F6FA]">
       {/* Editor Sub-header */}
-      <div className="border-b border-slate-200/80 bg-white/90 backdrop-blur-xl px-4 py-2.5 sm:px-6">
+      <div className="border-b border-[#E2E8F0] bg-white/95 backdrop-blur-xl px-4 py-2.5 sm:px-6">
         <div className="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0 flex-1">
             <Link
               href="/dashboard"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200/90 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-50 shrink-0"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-50 shrink-0"
             >
               <ArrowLeft className="h-3.5 w-3.5 rtl:rotate-180" />
               <span className="hidden sm:inline">{t("backToDashboard")}</span>
@@ -259,19 +266,31 @@ export function ResumeEditorWorkspace({
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               aria-label={t("backToDashboard")}
-              className="min-w-0 flex-1 max-w-xs rounded-xl border border-transparent bg-slate-100/80 px-3 py-1.5 text-sm font-bold text-[#090D16] outline-none transition hover:border-slate-200 focus:border-[#090D16] focus:bg-white"
+              className="min-w-0 flex-1 max-w-xs rounded-xl border border-transparent bg-[#F4F6FA] px-3 py-1.5 text-sm font-bold text-[#0B1120] outline-none transition hover:border-slate-200 focus:border-[#0B1120] focus:bg-white"
             />
 
             <div className="hidden sm:block shrink-0">{renderSaveBadge()}</div>
           </div>
 
           <div className="flex items-center gap-2">
+            <span
+              className={`hidden md:inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold ${
+                liveAtsScore >= 80
+                  ? "border-emerald-200 bg-emerald-50 text-emerald-700"
+                  : liveAtsScore >= 55
+                    ? "border-blue-200 bg-blue-50 text-blue-700"
+                    : "border-amber-200 bg-amber-50 text-amber-800"
+              }`}
+            >
+              <Target className="h-3.5 w-3.5" />
+              <span>ATS {liveAtsScore}%</span>
+            </span>
             <div className="sm:hidden">{renderSaveBadge()}</div>
             <button
               type="button"
               disabled={exportingPdf}
               onClick={handleExportPdf}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#090D16] px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-slate-800 active:scale-[0.98] disabled:opacity-60 cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#0B1120] px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-slate-800 active:scale-[0.98] disabled:opacity-60 cursor-pointer"
             >
               {exportingPdf ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -342,25 +361,69 @@ export function ResumeEditorWorkspace({
       <div className="flex-1 lg:grid lg:grid-cols-2 lg:overflow-hidden lg:h-[calc(100vh-112px)]">
         {/* Left / Start: Form Editor */}
         <div
-          className={`overflow-y-auto bg-[#F8FAFC] p-4 sm:p-6 space-y-4 ${
+          className={`overflow-y-auto bg-[#F4F6FA] p-4 sm:p-6 space-y-4 ${
             mobileTab === "edit" ? "block" : "hidden lg:block"
           }`}
         >
           <div className="mx-auto max-w-2xl space-y-4 pb-8">
-            <PersonalInfoForm
-              userId={userId}
-              template={template}
-              value={content.personalInfo}
-              onChange={(personalInfo) =>
-                setContent((prev) => ({ ...prev, personalInfo }))
-              }
-            />
+            {/* Stepped Section Focus Bar */}
+            <div className="inline-flex flex-wrap items-center gap-1.5 rounded-2xl border border-[#E2E8F0] bg-white p-1.5 shadow-xs">
+              <button
+                type="button"
+                onClick={() => setEditorStep("all")}
+                className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold transition cursor-pointer ${
+                  editorStep === "all"
+                    ? "bg-[#0B1120] text-white"
+                    : "text-slate-600 hover:bg-slate-100"
+                }`}
+              >
+                <Layers className="h-3.5 w-3.5" />
+                <span>{t("tabEdit")}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setEditorStep("personal")}
+                className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold transition cursor-pointer ${
+                  editorStep === "personal"
+                    ? "bg-[#0B1120] text-white"
+                    : "text-slate-600 hover:bg-slate-100"
+                }`}
+              >
+                <User className="h-3.5 w-3.5" />
+                <span>{t("personal.title")}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setEditorStep("sections")}
+                className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold transition cursor-pointer ${
+                  editorStep === "sections"
+                    ? "bg-[#0B1120] text-white"
+                    : "text-slate-600 hover:bg-slate-100"
+                }`}
+              >
+                <Edit3 className="h-3.5 w-3.5" />
+                <span>{t("sections.experience")} &amp; AI</span>
+              </button>
+            </div>
 
-            <DynamicSectionsForm
-              template={template}
-              content={content}
-              onChange={setContent}
-            />
+            {(editorStep === "all" || editorStep === "personal") && (
+              <PersonalInfoForm
+                userId={userId}
+                template={template}
+                value={content.personalInfo}
+                onChange={(personalInfo) =>
+                  setContent((prev) => ({ ...prev, personalInfo }))
+                }
+              />
+            )}
+
+            {(editorStep === "all" || editorStep === "sections") && (
+              <DynamicSectionsForm
+                template={template}
+                content={content}
+                onChange={setContent}
+              />
+            )}
           </div>
         </div>
 

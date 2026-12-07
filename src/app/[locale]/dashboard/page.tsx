@@ -2,7 +2,6 @@ import { setRequestLocale } from "next-intl/server";
 import { redirect } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { hasActiveProSubscription } from "@/lib/supabase/profile";
-import { AppNavbar } from "@/components/AppNavbar";
 import { DashboardClient } from "@/components/dashboard/DashboardClient";
 import type { ProfileRow, ResumeRow } from "@/types/database";
 
@@ -42,11 +41,10 @@ export default async function DashboardPage({
   const isPro = hasActiveProSubscription(profile);
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50">
-      <AppNavbar profile={profile} isPro={isPro} />
-      <main className="flex-1">
-        <DashboardClient initialResumes={resumes} />
-      </main>
-    </div>
+    <DashboardClient
+      initialResumes={resumes}
+      profile={profile}
+      isPro={isPro}
+    />
   );
 }

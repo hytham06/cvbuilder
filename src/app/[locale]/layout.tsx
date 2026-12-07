@@ -145,7 +145,7 @@ export default async function LocaleLayout({
 
   return (
     <html lang={locale} dir={dir} className="h-full antialiased">
-      <body className="min-h-full bg-[#F8FAFC] text-[#090D16] antialiased selection:bg-emerald-200/70 selection:text-[#090D16]">
+      <body className="min-h-full bg-[#F4F6FA] text-[#0B1120] antialiased selection:bg-emerald-200/70 selection:text-[#0B1120]">
         <NextIntlClientProvider locale={locale} messages={messages}>
           {children}
         </NextIntlClientProvider>

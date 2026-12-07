@@ -198,9 +198,11 @@ export function Hero3DResume({ locale }: Hero3DResumeProps) {
             </span>
             <div>
               <p className="text-[11px] font-bold leading-tight text-white">
-                {isAr ? "مطابقة ذكية بالـ AI" : "AI Keyword Match"}
+                {isAr ? "مطابقة الكلمات المفتاحية" : "Keyword Match"}
               </p>
-              <p className="text-[10px] text-indigo-300">Gemini 3.5</p>
+              <p className="text-[11px] font-extrabold text-emerald-400">
+                +42% · Gemini AI
+              </p>
             </div>
           </div>
         </div>

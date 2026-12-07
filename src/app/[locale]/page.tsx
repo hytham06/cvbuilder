@@ -13,6 +13,7 @@ import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { LocaleSwitcher } from "@/components/LocaleSwitcher";
 import { Hero3DResume } from "@/components/landing/Hero3DResume";
+import { ProductTourTabs } from "@/components/landing/ProductTourTabs";
 import { TiltBentoCard } from "@/components/landing/TiltBentoCard";
 import { LandingJsonLd } from "@/components/seo/LandingJsonLd";
 import { Link } from "@/i18n/navigation";
@@ -247,8 +248,11 @@ export default async function HomePage({
       </div>
 
       <main className="flex-1 bg-porcelain-mesh">
+        {/* Interactive Product Tour Tabs */}
+        <ProductTourTabs locale={safeLocale} />
+
         {/* Features Bento Grid */}
-        <section id="features" className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+        <section id="features" className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="text-2xl font-extrabold tracking-tight text-[#090D16] sm:text-4xl">
               {t("featuresTitle")}

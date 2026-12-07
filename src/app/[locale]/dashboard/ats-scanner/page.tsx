@@ -1,0 +1,34 @@
+import { setRequestLocale } from "next-intl/server";
+import { redirect } from "@/i18n/navigation";
+import { createClient } from "@/lib/supabase/server";
+import { AtsScannerClient } from "@/components/workspace/AtsScannerClient";
+import type { ResumeRow } from "@/types/database";
+
+export default async function AtsScannerPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (!user) {
+    redirect({ href: "/login", locale });
+    return null;
+  }
+
+  const { data: resumesData } = await supabase
+    .from("resumes")
+    .select("*")
+    .eq("user_id", user.id)
+    .order("updated_at", { ascending: false });
+
+  const resumes = (resumesData ?? []) as ResumeRow[];
+
+  return <AtsScannerClient resumes={resumes} />;
+}

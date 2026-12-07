@@ -41,11 +41,14 @@
 }
 
 :root {
-  --background: #f8fafc;
-  --foreground: #090d16;
-  --obsidian: #090d16;
-  --obsidian-surface: #0f1629;
-  --porcelain: #f8fafc;
+  --background: #f4f6fa;
+  --foreground: #0b1120;
+  --obsidian: #0b1120;
+  --obsidian-surface: #111a2e;
+  --porcelain: #f4f6fa;
+  --card-border: #e2e8f0;
+  --royal-blue: #2563eb;
+  --emerald: #10b981;
 }
 
 @theme inline {
@@ -53,7 +56,7 @@
   --color-foreground: var(--foreground);
   --color-obsidian: var(--obsidian);
   --color-obsidian-surface: var(--obsidian-surface);
-  --font-sans: "Cairo", "Inter", "Tajawal", "Noto Sans Arabic", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "IBM Plex Sans Arabic", "Cairo", "Inter", "Tajawal", "Noto Sans Arabic", system-ui, -apple-system, sans-serif;
   --font-cairo: "Cairo", system-ui, sans-serif;
   --font-tajawal: "Tajawal", system-ui, sans-serif;
   --font-noto-arabic: "Noto Sans Arabic", "Cairo", system-ui, sans-serif;
