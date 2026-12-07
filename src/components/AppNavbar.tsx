@@ -70,7 +70,7 @@ export function AppNavbar({ profile, isPro = false }: AppNavbarProps) {
   }
 
   return (
-    <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/85 backdrop-blur-xl">
+    <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/95">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
         <div className="flex items-center gap-4">
           <Link href="/dashboard" className="flex items-center gap-2.5">
@@ -85,6 +85,7 @@ export function AppNavbar({ profile, isPro = false }: AppNavbarProps) {
           <nav className="hidden items-center gap-1.5 sm:flex">
             <Link
               href="/dashboard"
+              prefetch={true}
               className="rounded-xl px-3 py-1.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 hover:text-[#090D16]"
             >
               {tNav("dashboard")}
@@ -92,6 +93,7 @@ export function AppNavbar({ profile, isPro = false }: AppNavbarProps) {
             {profile?.role === "admin" && (
               <Link
                 href="/admin/payments"
+                prefetch={true}
                 className="inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-sm font-semibold text-indigo-700 transition hover:bg-indigo-50"
               >
                 <ShieldCheck className="h-4 w-4" />

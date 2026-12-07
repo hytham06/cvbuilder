@@ -12,19 +12,15 @@ import {
   XCircle,
 } from "lucide-react";
 import { CliqCheckoutModal } from "@/components/billing/CliqCheckoutModal";
-import type { PaymentRow, ProfileRow } from "@/types/database";
+import { useWorkspace } from "@/components/workspace/WorkspaceContext";
+import type { PaymentRow } from "@/types/database";
 
 interface BillingPageClientProps {
-  profile: ProfileRow | null;
-  isPro: boolean;
   initialPayments: PaymentRow[];
 }
 
-export function BillingPageClient({
-  profile,
-  isPro,
-  initialPayments,
-}: BillingPageClientProps) {
+export function BillingPageClient({ initialPayments }: BillingPageClientProps) {
+  const { profile, isPro } = useWorkspace();
   const t = useTranslations("workspace.billingPage");
   const tBill = useTranslations("billing");
   const tCommon = useTranslations("common");

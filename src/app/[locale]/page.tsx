@@ -12,7 +12,7 @@ import {
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { LocaleSwitcher } from "@/components/LocaleSwitcher";
-import { Hero3DResume } from "@/components/landing/Hero3DResume";
+import { HeroDemoShowcase } from "@/components/landing/HeroDemoShowcase";
 import { ProductTourTabs } from "@/components/landing/ProductTourTabs";
 import { TiltBentoCard } from "@/components/landing/TiltBentoCard";
 import { LandingJsonLd } from "@/components/seo/LandingJsonLd";
@@ -140,7 +140,7 @@ export default async function HomePage({
 
         {/* Floating Glassmorphic Pill Navbar */}
         <header className="sticky top-0 z-40 px-4 pt-4 sm:px-6">
-          <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-full border border-white/12 bg-[#090D16]/75 px-4 py-2.5 shadow-[0_12px_40px_-10px_rgba(0,0,0,0.6)] backdrop-blur-xl sm:px-5">
+          <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-full border border-white/12 bg-[#0B1120]/95 px-4 py-2.5 shadow-[0_12px_40px_-10px_rgba(0,0,0,0.6)] sm:px-5">
             <Link href="/" className="flex items-center gap-2.5">
               <div className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-emerald-400 to-teal-600 text-xs font-extrabold text-[#090D16] shadow-inner">
                 CV
@@ -171,6 +171,7 @@ export default async function HomePage({
               </a>
               <Link
                 href="/blog"
+                prefetch={true}
                 className="rounded-full px-3.5 py-1.5 transition hover:bg-white/10 hover:text-white"
               >
                 {tNav("guides")}
@@ -181,12 +182,14 @@ export default async function HomePage({
               <LocaleSwitcher variant="dark" />
               <Link
                 href="/login"
+                prefetch={true}
                 className="hidden rounded-full px-3.5 py-1.5 text-xs font-semibold text-slate-200 transition hover:bg-white/10 hover:text-white sm:inline-flex"
               >
                 {tNav("login")}
               </Link>
               <Link
                 href="/signup"
+                prefetch={true}
                 className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-1.5 text-xs font-bold text-[#090D16] shadow-sm transition hover:bg-emerald-300 active:scale-[0.98]"
               >
                 <span>{tNav("signup")}</span>
@@ -239,9 +242,9 @@ export default async function HomePage({
               </div>
             </div>
 
-            {/* Interactive 3D Floating Resume Mockup */}
+            {/* Animated 60fps Product-Demo Showcase */}
             <div className="lg:col-span-6">
-              <Hero3DResume locale={safeLocale} />
+              <HeroDemoShowcase locale={safeLocale} />
             </div>
           </div>
         </section>

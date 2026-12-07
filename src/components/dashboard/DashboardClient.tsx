@@ -16,20 +16,16 @@ import {
 } from "lucide-react";
 import { Link, useRouter } from "@/i18n/navigation";
 import { computeResumeAtsScore } from "@/lib/resume/ats-score";
-import type { ProfileRow, ResumeRow } from "@/types/database";
+import { useWorkspace } from "@/components/workspace/WorkspaceContext";
+import type { ResumeRow } from "@/types/database";
 import type { ResumeTemplateId } from "@/types/resume";
 
 interface DashboardClientProps {
   initialResumes: ResumeRow[];
-  profile: ProfileRow | null;
-  isPro: boolean;
 }
 
-export function DashboardClient({
-  initialResumes,
-  profile,
-  isPro,
-}: DashboardClientProps) {
+export function DashboardClient({ initialResumes }: DashboardClientProps) {
+  const { profile, isPro } = useWorkspace();
   const t = useTranslations("dashboard");
   const tKpi = useTranslations("workspace.kpi");
   const tCommon = useTranslations("common");

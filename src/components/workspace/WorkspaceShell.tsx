@@ -20,6 +20,7 @@ import { createClient } from "@/lib/supabase/client";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { LocaleSwitcher } from "@/components/LocaleSwitcher";
 import { CliqCheckoutModal } from "@/components/billing/CliqCheckoutModal";
+import { WorkspaceProvider } from "@/components/workspace/WorkspaceContext";
 import type { ProfileRow } from "@/types/database";
 
 interface WorkspaceShellProps {
@@ -47,38 +48,49 @@ export function WorkspaceShell({
   const [showBilling, setShowBilling] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
+  const [pendingNav, setPendingNav] = useState<{
+    href: string;
+    fromPathname: string;
+  } | null>(null);
+
+  const effectivePath =
+    pendingNav && pendingNav.fromPathname === pathname
+      ? pendingNav.href
+      : pathname;
 
   const navItems = [
     {
       href: "/dashboard",
       label: tSide("overview"),
       icon: LayoutDashboard,
-      active: pathname === "/dashboard",
+      active: effectivePath === "/dashboard",
     },
     {
       href: "/dashboard/ats-scanner",
       label: tSide("atsScanner"),
       icon: Target,
-      active: pathname.startsWith("/dashboard/ats-scanner"),
+      active: effectivePath.startsWith("/dashboard/ats-scanner"),
     },
     {
       href: "/dashboard/templates",
       label: tSide("templates"),
       icon: LayoutTemplate,
-      active: pathname.startsWith("/dashboard/templates"),
+      active: effectivePath.startsWith("/dashboard/templates"),
     },
     {
       href: "/dashboard/billing",
       label: tSide("billing"),
       icon: CreditCard,
-      active: pathname.startsWith("/dashboard/billing"),
+      active: effectivePath.startsWith("/dashboard/billing"),
     },
   ];
 
   function getCurrentBreadcrumb() {
-    if (pathname.startsWith("/dashboard/ats-scanner")) return tBread("atsScanner");
-    if (pathname.startsWith("/dashboard/templates")) return tBread("templates");
-    if (pathname.startsWith("/dashboard/billing")) return tBread("billing");
+    if (effectivePath.startsWith("/dashboard/ats-scanner"))
+      return tBread("atsScanner");
+    if (effectivePath.startsWith("/dashboard/templates"))
+      return tBread("templates");
+    if (effectivePath.startsWith("/dashboard/billing")) return tBread("billing");
     return tBread("overview");
   }
 
@@ -194,7 +206,13 @@ export function WorkspaceShell({
               <Link
                 key={item.href}
                 href={item.href}
-                onClick={() => setMobileOpen(false)}
+                prefetch={true}
+                onClick={() => {
+                  if (item.href !== pathname) {
+                    setPendingNav({ href: item.href, fromPathname: pathname });
+                  }
+                  setMobileOpen(false);
+                }}
                 title={isSlim ? item.label : undefined}
                 className={`group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition ${
                   item.active
@@ -217,6 +235,7 @@ export function WorkspaceShell({
           {profile?.role === "admin" && (
             <Link
               href="/admin/payments"
+              prefetch={true}
               onClick={() => setMobileOpen(false)}
               title={isSlim ? tSide("adminPayments") : undefined}
               className={`group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-indigo-300 transition hover:bg-indigo-500/15 hover:text-indigo-200 ${
@@ -260,7 +279,8 @@ export function WorkspaceShell({
   }
 
   return (
-    <div className="min-h-screen flex bg-[#F4F6FA] text-[#0B1120]">
+    <WorkspaceProvider value={{ profile, userEmail, isPro }}>
+      <div className="min-h-screen flex bg-[#F4F6FA] text-[#0B1120]">
       {/* Desktop Collapsible Sidebar */}
       <aside
         className={`hidden lg:flex lg:flex-col lg:shrink-0 border-e border-slate-900/10 transition-all duration-200 ${
@@ -287,7 +307,7 @@ export function WorkspaceShell({
       {/* Main Content Area */}
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Top Breadcrumb + Utility Header */}
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-[#E2E8F0] bg-white/90 px-4 backdrop-blur-xl sm:px-6">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-[#E2E8F0] bg-white/95 px-4 sm:px-6">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
@@ -376,6 +396,7 @@ export function WorkspaceShell({
         onClose={() => setShowBilling(false)}
         userId={profile?.id}
       />
-    </div>
+      </div>
+    </WorkspaceProvider>
   );
 }
